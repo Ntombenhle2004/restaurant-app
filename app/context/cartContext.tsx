@@ -31,20 +31,21 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
   const addToCart = (food: Food) => {
-    const existing = cartItems.find((item) => item.id === food.id);
-    if (existing) {
-      setCartItems(
-        cartItems.map((item) =>
-          item.id === food.id ? { ...item, quantity: item.quantity + 1 } : item
-        )
-      );
-    } else {
-      setCartItems([...cartItems, { ...food, quantity: 1 }]);
-    }
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.id === food.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.id === food.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+      return [...prev, { ...food, quantity: 1 }];
+    });
   };
 
   const removeFromCart = (id: string) => {
-    setCartItems(cartItems.filter((item) => item.id !== id));
+    setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
 
   return (

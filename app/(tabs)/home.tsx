@@ -88,6 +88,14 @@ export default function HomeScreen() {
     return unsubscribe;
   }, []);
 
+  // Refresh the menu whenever the screen regains focus so newly added or
+  // edited dishes (e.g. from the admin screen) show up without a restart.
+  useFocusEffect(
+    useCallback(() => {
+      loadFoods();
+    }, []),
+  );
+
   const filteredFoods = foods.filter((food) => {
     const matchesSearch = food.name
       .toLowerCase()
